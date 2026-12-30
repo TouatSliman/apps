@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1120" />
+  <title>Touat Sliman — Offline Android Apps</title>
+  <meta name="description" content="Clean, offline-first, ad-free Android apps built by Touat Sliman. No logins, no trackers, no bloat." />
+  <meta property="og:title" content="Touat Sliman — Offline Android Apps" />
+  <meta property="og:description" content="PocketScan Local, TradeSlip, DocVault Reader & FlipCalc Local — fast, private, zero-ad tools." />
+  <meta property="og:image" content="logos/studio.png" />
+  <style>
+    :root {
+      --bg: #080d1a;
+      --card: rgba(19, 28, 49, 0.88);
+      --card-hover: rgba(26, 38, 66, 0.96);
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --coffee: #f59e0b;
+      --coffee-dark: #451a03;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Arabic', sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(600px 380px at 15% -5%, rgba(16, 185, 129, 0.18), transparent 65%),
+        radial-gradient(520px 360px at 90% 8%, rgba(56, 189, 248, 0.14), transparent 65%),
+        radial-gradient(480px 380px at 50% 105%, rgba(245, 158, 11, 0.13), transparent 70%),
+        var(--bg);
+      padding: 20px 16px 40px;
+    }
+    .wrap { max-width: 480px; margin: 0 auto; }
+
+    /* Language bar */
+    .topbar { display: flex; justify-content: flex-end; margin-bottom: 10px; }
+    .langs {
+      display: inline-flex;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .langs button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .langs button.active { background: var(--accent); color: #052e16; }
+
+    /* Hero */
+    .hero { text-align: center; padding: 8px 6px 24px; }
+    .avatar {
+      width: 82px;
+      height: 82px;
+      border-radius: 22px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.08);
+      margin-bottom: 14px;
+    }
+    .hero h1 { margin: 0; font-size: 1.5rem; font-weight: 850; letter-spacing: -0.02em; }
+    .hero p { margin: 6px auto 0; max-width: 340px; color: var(--muted); font-size: 0.92rem; line-height: 1.45; }
+    .trust {
+      display: inline-flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 12px;
+    }
+    .chip {
+      font-size: 11px;
+      font-weight: 700;
+      color: #a7f3d0;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* Section label */
+    .sec-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 4px 6px 10px;
+    }
+
+    /* App link cards */
+    .list { display: flex; flex-direction: column; gap: 12px; }
+    a.app {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      text-decoration: none;
+      color: inherit;
+      backdrop-filter: blur(8px);
+      transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease;
+    }
+    a.app:hover, a.app:active {
+      background: var(--card-hover);
+      border-color: var(--glow, var(--accent));
+      transform: translateY(-2px);
+    }
+    a.app img {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+    }
+    .app-info { flex: 1; min-width: 0; }
+    .app-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+    .app-desc {
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.38;
+      margin-top: 3px;
+    }
+    .tag {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #cbd5e1;
+      flex-shrink: 0;
+    }
+    .arrow {
+      font-size: 18px;
+      color: var(--muted);
+      flex-shrink: 0;
+      font-weight: 700;
+    }
+    html[dir="rtl"] .arrow { transform: scaleX(-1); }
+
+    /* Buy me a coffee card */
+    .coffee {
+      margin-top: 22px;
+      padding: 20px 18px;
+      border-radius: 20px;
+      background: linear-gradient(155deg, rgba(245, 158, 11, 0.16), rgba(19, 28, 49, 0.94) 65%);
+      border: 1px solid rgba(245, 158, 11, 0.34);
+      text-align: center;
+    }
+    .coffee-icon {
+      font-size: 30px;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .coffee h2 { margin: 0; font-size: 1.12rem; font-weight: 850; color: #fde68a; }
+    .coffee .darija {
+      margin: 6px auto 0;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #fef3c7;
+      opacity: 0.95;
+    }
+    .coffee p {
+      margin: 6px auto 15px;
+      max-width: 340px;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+    .btn-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 18px;
+      border-radius: 13px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      text-decoration: none;
+      border: 0;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-coffee {
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      color: var(--coffee-dark);
+      box-shadow: 0 8px 22px rgba(245, 158, 11, 0.28);
+    }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    footer {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    footer a { color: #cbd5e1; text-decoration: none; font-weight: 600; }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      background: #111827;
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="langs" role="group" aria-label="Language">
+        <button data-lang="en" class="active">EN</button>
+        <button data-lang="fr">FR</button>
+        <button data-lang="ar">AR</button>
+      </div>
+    </div>
+
+    <header class="hero">
+      <img class="avatar" src="logos/studio.png" alt="Touat Sliman Apps" />
+      <h1>Touat Sliman</h1>
+      <p id="heroSub"></p>
+      <div class="trust" id="trustChips"></div>
+    </header>
+
+    <div class="sec-label" id="appsLabel"></div>
+    <section class="list" id="appsList"></section>
+
+    <section class="coffee">
+      <div class="coffee-icon">☕</div>
+      <h2 id="coffeeTitle"></h2>
+      <div class="darija" id="coffeeDarija"></div>
+      <p id="coffeeBody"></p>
+      <div class="btn-row">
+        <a class="btn btn-coffee" id="coffeeBtn" href="#"></a>
+        <button class="btn btn-ghost" id="copyBtn" type="button"></button>
+      </div>
+    </section>
+
+    <footer>
+      <div>© 2026 Touat Sliman · <a id="mailFooter" href="mailto:touat.mustapha001@gmail.com">touat.mustapha001@gmail.com</a></div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // === EASY CONFIG: edit anytime to add a future app or BuyMeACoffee URL ===
+    const CONFIG = {
+      email: "touat.mustapha001@gmail.com",
+      // Optional: paste your real link here (e.g., "https://buymeacoffee.com/yourhandle")
+      // Leave empty "" to use the pre-filled Email / RIP / BaridiMob support button.
+      buyMeACoffeeUrl: "",
+    };
+
+    const APPS = [
+      {
+        name: "PocketScan Local",
+        tag: "Scanner",
+        glow: "#0ea5e9",
+        logo: "logos/pocketscan.png",
+        url: "https://touatsliman.github.io/pocketscan-local-site/",
+        desc: {
+          en: "Document & receipt scanner to clean PDF. No watermark, no login, offline OCR.",
+          fr: "Scanner PDF hors ligne sans filigrane, sans compte, avec OCR local.",
+          ar: "ماسح مستندات وفواتير إلى PDF نظيف بلا علامة مائية أو تسجيل دخول.",
+        },
+      },
+      {
+        name: "TradeSlip",
+        tag: "Invoices",
+        glow: "#f59e0b",
+        logo: "logos/tradeslip.png",
+        url: "https://touatsliman.github.io/tradeslip-site/",
+        desc: {
+          en: "15-second offline PDF invoices & cash receipts with JSON backup.",
+          fr: "Factures & reçus PDF hors ligne en 15s avec sauvegarde JSON.",
+          ar: "فواتير وإيصالات PDF دون إنترنت في ثوانٍ مع نسخ احتياطي JSON.",
+        },
+      },
+      {
+        name: "DocVault Reader",
+        tag: "Reader",
+        glow: "#dc2626",
+        logo: "logos/docvault.png",
+        url: "https://touatsliman.github.io/docvault-reader-site/",
+        desc: {
+          en: "Fast offline PDF, Word, PowerPoint, Excel, CSV & Markdown reader.",
+          fr: "Lecteur hors ligne PDF, Word, PowerPoint, Excel, CSV et Markdown.",
+          ar: "قارئ سريع دون إنترنت لملفات PDF و Word و PowerPoint و Excel.",
+        },
+      },
+      {
+        name: "FlipCalc Local",
+        tag: "Profit",
+        glow: "#10b981",
+        logo: "logos/flipcalc.png",
+        url: "https://touatsliman.github.io/flipcalc-local-site/",
+        desc: {
+          en: "Offline reseller fee calculator & inventory log (eBay, Vinted, Depop…).",
+          fr: "Calculateur de profit revendeur & stock hors ligne (eBay, Vinted, Depop…).",
+          ar: "حاسبة أرباح إعادة البيع وإدارة المخزون دون إنترنت (eBay، Vinted…).",
+        },
+      },
+    ];
+
+    const COPY = {
+      en: {
+        heroSub: "Clean, fast Android apps built to work 100% offline — zero ads, zero tracking.",
+        chips: ["Offline-first", "Zero ads", "EN / FR / AR"],
+        appsLabel: "My Apps",
+        coffeeTitle: "Buy Me a Coffee",
+        coffeeDarija: "Hada chghol ta3 l'khir ☕",
+        coffeeBody: "If one of my apps saved you time or money, grab me a coffee! Every tip helps keep updates clean, fast & ad-free.",
+        coffeeBtn: CONFIG.buyMeACoffeeUrl ? "☕ Buy me a coffee" : "☕ Support (RIP / Email)",
+        copyBtn: "Copy email",
+        copied: "Email copied!",
+        mailSub: "Buy Me a Coffee — Support Touat Sliman Apps",
+        mailBody: "Salam Touat! Your apps helped me and I'd like to buy you a coffee. Please send your RIP / BaridiMob details.",
+      },
+      fr: {
+        heroSub: "Applications Android rapides et 100% hors ligne — zéro pub, zéro suivi.",
+        chips: ["Hors ligne", "Zéro pub", "EN / FR / AR"],
+        appsLabel: "Mes Applications",
+        coffeeTitle: "Offre-moi un café",
+        coffeeDarija: "Hada chghol ta3 l'khir ☕",
+        coffeeBody: "Si une de mes applis t'a fait gagner du temps ou de l'argent, offre-moi un café pour soutenir les prochaines mises à jour sans pub.",
+        coffeeBtn: CONFIG.buyMeACoffeeUrl ? "☕ Offrir un café" : "☕ Soutenir (RIP / E-mail)",
+        copyBtn: "Copier l'e-mail",
+        copied: "E-mail copié !",
+        mailSub: "Un café — Soutien aux applis Touat Sliman",
+        mailBody: "Salam Touat ! Tes applis m'ont aidé et j'aimerais t'offrir un café. Envoie-moi ton RIP / BaridiMob.",
+      },
+      ar: {
+        heroSub: "تطبيقات أندرويد سريعة تعمل دون إنترنت بالكامل — بلا إعلانات ولا تتبع.",
+        chips: ["دون إنترنت", "بلا إعلانات", "EN / FR / AR"],
+        appsLabel: "تطبيقاتي",
+        coffeeTitle: "اشترِ لي قهوة",
+        coffeeDarija: "هذا شغل تاع الخير ☕",
+        coffeeBody: "إذا فادك أي تطبيق من تطبيقاتي ووفر عليك الوقت أو المال، فنجان قهوة يشجعني باش نكمل نطور تحديثات نظيفة بلا إعلانات.",
+        coffeeBtn: CONFIG.buyMeACoffeeUrl ? "☕ اشترِ لي قهوة" : "☕ دعم (RIP / بريد)",
+        copyBtn: "نسخ البريد",
+        copied: "تم نسخ البريد!",
+        mailSub: "دعم تطبيقات Touat Sliman — قهوة",
+        mailBody: "سلام توات! تطبيقاتك فادتني وحبيت ندعمك بفنجان قهوة. ابعثلي معلومات RIP / بريدي موب.",
+      },
+    };
+
+    const toastEl = document.getElementById("toast");
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2200);
+    }
+
+    function render(lang) {
+      const c = COPY[lang] || COPY.en;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      localStorage.setItem("appsHubLang", lang);
+
+      document.querySelectorAll(".langs button").forEach((b) => {
+        b.classList.toggle("active", b.dataset.lang === lang);
+      });
+
+      document.getElementById("heroSub").textContent = c.heroSub;
+      document.getElementById("trustChips").innerHTML = c.chips.map((x) => `<span class="chip">${x}</span>`).join("");
+      document.getElementById("appsLabel").textContent = c.appsLabel;
+
+      document.getElementById("appsList").innerHTML = APPS.map((a) => `
+        <a class="app" href="${a.url}" style="--glow:${a.glow}">
+          <img src="${a.logo}" alt="${a.name}" loading="lazy" />
+          <div class="app-info">
+            <div class="app-title">${a.name}<span class="tag">${a.tag}</span></div>
+            <div class="app-desc">${a.desc[lang] || a.desc.en}</div>
+          </div>
+          <span class="arrow">›</span>
+        </a>
+      `).join("");
+
+      document.getElementById("coffeeTitle").textContent = c.coffeeTitle;
+      document.getElementById("coffeeDarija").textContent = c.coffeeDarija;
+      document.getElementById("coffeeBody").textContent = c.coffeeBody;
+      const coffeeBtn = document.getElementById("coffeeBtn");
+      coffeeBtn.textContent = c.coffeeBtn;
+      coffeeBtn.href = CONFIG.buyMeACoffeeUrl
+        ? CONFIG.buyMeACoffeeUrl
+        : `mailto:${CONFIG.email}?subject=${encodeURIComponent(c.mailSub)}&body=${encodeURIComponent(c.mailBody)}`;
+      document.getElementById("copyBtn").textContent = c.copyBtn;
+      document.getElementById("copyBtn").onclick = () => {
+        navigator.clipboard.writeText(CONFIG.email).then(() => showToast(c.copied));
+      };
+    }
+
+    document.querySelectorAll(".langs button").forEach((b) => {
+      b.addEventListener("click", () => render(b.dataset.lang));
+    });
+
+    const saved = localStorage.getItem("appsHubLang");
+    render(saved && COPY[saved] ? saved : "en");
+  </script>
+</body>
+</html>
